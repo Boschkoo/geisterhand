@@ -1,0 +1,22 @@
+# Erst einmal ist alles gesperrt. Ins Repo kommt nur, was hier einzeln erlaubt ist.
+# So kann nichts Privates aus Versehen mit hochgehen, auch wenn später neue Dateien oder Ordner dazukommen.
+/*
+!/.gitignore
+!/*.cs
+!/Geisterhand.csproj
+!/geisterhand.ico
+!/README.md
+!/README.de.md
+!/LICENSE
+!/docs/
+!/skills/
+!/tests/
+
+# Auch in den erlaubten Ordnern nie
+*.log
+*.exe
+*.dll
+*.pdb
+*.mp4
+*.user
+*.bak*

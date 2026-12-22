@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <ApplicationIcon>geisterhand.ico</ApplicationIcon>
+    <AssemblyName>geisterhand</AssemblyName>
+    <RootNamespace>Geisterhand</RootNamespace>
+    <Version>0.13.1</Version>
+    <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
+    <NoWarn>$(NoWarn);CA1416;WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="geisterhand.ico" LogicalName="geisterhand.ico" />
+    <EmbeddedResource Include="skills\geisterhand\SKILL.md" LogicalName="SKILL.md" />
+  </ItemGroup>
+
+</Project>
