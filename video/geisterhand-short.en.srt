@@ -1,0 +1,34 @@
+1
+00:00:00,310 --> 00:00:04,220
+You play. Your AI works,
+on a hidden screen of its own.
+
+2
+00:00:04,300 --> 00:00:09,100
+The task: today's weather for London,
+Berlin and Tokyo, in a spreadsheet.
+
+3
+00:00:09,180 --> 00:00:12,630
+It reads the page as text,
+and fills in the table.
+
+4
+00:00:12,710 --> 00:00:17,590
+Your mouse and keyboard stay yours,
+and no window pops up in front.
+
+5
+00:00:17,670 --> 00:00:20,200
+Done. And you never had to
+leave your game.
+
+6
+00:00:20,280 --> 00:00:24,000
+It's not another AI.
+It's an extension of yours.
+
+7
+00:00:24,080 --> 00:00:27,730
+Geisterhand.
+A hidden screen for your AI.

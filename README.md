@@ -8,6 +8,8 @@
 
 ![You play on your screen while the AI fills in a spreadsheet on its hidden screen](docs/demo.gif)
 
+**Video:** [30 seconds](https://github.com/Boschkoo/geisterhand/raw/main/video/geisterhand-short.mp4) · [full version, 98 seconds](https://github.com/Boschkoo/geisterhand/raw/main/video/geisterhand.mp4)
+
 Geisterhand ("ghost hand") is an MCP server for Windows. It lets an assistant such as Claude read and operate Windows programs as text, without moving your real mouse or taking your focus. Work can happen on a separate Windows desktop that you never see unless you want to.
 
 > **Status: testing phase.** Built and used by one person on Windows 11. The window is available in English and German. The AI gets English or German tool descriptions to match. Tool names and answers are German; the English instructions explain them.

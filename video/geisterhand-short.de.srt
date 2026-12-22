@@ -1,0 +1,34 @@
+1
+00:00:00,310 --> 00:00:04,220
+Du spielst. Deine KI arbeitet,
+auf ihrem eigenen versteckten Bildschirm.
+
+2
+00:00:04,300 --> 00:00:09,100
+Die Aufgabe: das Wetter von heute für
+London, Berlin und Tokio in einer Tabelle.
+
+3
+00:00:09,180 --> 00:00:12,630
+Sie liest die Seite als Text
+und füllt die Tabelle aus.
+
+4
+00:00:12,710 --> 00:00:17,590
+Maus und Tastatur gehören weiter dir,
+und kein Fenster springt in den Vordergrund.
+
+5
+00:00:17,670 --> 00:00:20,200
+Fertig. Und du musstest
+dein Spiel nie verlassen.
+
+6
+00:00:20,280 --> 00:00:24,000
+Es ist keine weitere KI.
+Es erweitert deine.
+
+7
+00:00:24,080 --> 00:00:27,730
+Geisterhand.
+Ein versteckter Bildschirm für deine KI.

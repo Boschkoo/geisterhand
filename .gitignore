@@ -10,6 +10,7 @@
 !/LICENSE
 !/docs/
 !/download/
+!/video/
 !/skills/
 !/tests/
 
@@ -20,5 +21,6 @@
 *.dll
 *.pdb
 *.mp4
+!/video/*.mp4
 *.user
 *.bak*

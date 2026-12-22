@@ -1,0 +1,92 @@
+1
+00:00:00,330 --> 00:00:03,710
+Das ist ein Testlauf.
+Links ein normales Spiel.
+
+2
+00:00:03,790 --> 00:00:08,170
+Rechts ein versteckter Bildschirm,
+den nur die KI benutzt.
+
+3
+00:00:08,480 --> 00:00:14,530
+Die Aufgabe: das Wetter von heute für London,
+Berlin und Tokio in eine Tabelle eintragen.
+
+4
+00:00:15,280 --> 00:00:17,880
+Die KI öffnet ihre eigenen Fenster.
+
+5
+00:00:17,960 --> 00:00:22,620
+Sie liest die Wetterseite als Text
+und fängt an, die Tabelle auszufüllen.
+
+6
+00:00:24,880 --> 00:00:27,990
+Schau nach links.
+Das Spiel läuft einfach weiter.
+
+7
+00:00:28,070 --> 00:00:33,130
+Maus und Tastatur gehören weiter dir,
+und kein Fenster springt in den Vordergrund.
+
+8
+00:00:34,480 --> 00:00:38,100
+London ist fertig, dann Berlin,
+als Nächstes kommt Tokio.
+
+9
+00:00:38,180 --> 00:00:41,220
+Jede Zahl kommt direkt
+von der Website.
+
+10
+00:00:43,080 --> 00:00:47,610
+Am Ende ergänzt sie sogar eine Formel
+für die Durchschnittstemperatur.
+
+11
+00:00:50,680 --> 00:00:53,710
+Fertig. Und du musstest
+dein Spiel nie verlassen.
+
+12
+00:00:55,980 --> 00:00:59,710
+Ansicht schließen, und der Monitor
+ist wieder wie vorher.
+
+13
+00:01:01,780 --> 00:01:04,300
+Geisterhand ist keine weitere KI.
+
+14
+00:01:04,380 --> 00:01:08,300
+Es erweitert deine KI
+und ist über MCP verbunden.
+
+15
+00:01:08,380 --> 00:01:13,600
+Es kann Fenster lesen, klicken und tippen,
+Programme öffnen und auf Downloads warten.
+
+16
+00:01:13,680 --> 00:01:17,020
+Du kannst jederzeit eingreifen
+oder es stoppen.
+
+17
+00:01:18,870 --> 00:01:25,230
+Während du spielst oder arbeitest, könnte es
+Preise vergleichen, Formulare ausfüllen, Rechnungen sammeln.
+
+18
+00:01:26,880 --> 00:01:31,940
+Du brauchst nur Windows, einen Monitor
+und eine KI-App wie Claude.
+
+19
+00:01:33,880 --> 00:01:37,500
+Geisterhand.
+Ein versteckter Bildschirm für deine KI.

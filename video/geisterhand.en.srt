@@ -1,0 +1,92 @@
+1
+00:00:00,330 --> 00:00:03,710
+This is a test run.
+On the left, a normal game.
+
+2
+00:00:03,790 --> 00:00:08,170
+On the right, a hidden screen
+that only the AI uses.
+
+3
+00:00:08,480 --> 00:00:14,530
+The task: get today's weather for London,
+Berlin and Tokyo, and put it in a spreadsheet.
+
+4
+00:00:15,280 --> 00:00:17,880
+The AI opens its own windows.
+
+5
+00:00:17,960 --> 00:00:22,620
+It reads the weather page as text,
+and starts filling in the table.
+
+6
+00:00:24,880 --> 00:00:27,990
+Look at the left side.
+The game just keeps running.
+
+7
+00:00:28,070 --> 00:00:33,130
+Your mouse and keyboard stay yours,
+and no window pops up in front.
+
+8
+00:00:34,480 --> 00:00:38,100
+London is done, then Berlin,
+and next is Tokyo.
+
+9
+00:00:38,180 --> 00:00:41,220
+Every number comes straight
+from the website.
+
+10
+00:00:43,080 --> 00:00:47,610
+At the end, it even adds a formula
+for the average temperature.
+
+11
+00:00:50,680 --> 00:00:53,710
+Done. And you never had to
+leave your game.
+
+12
+00:00:55,980 --> 00:00:59,710
+Close the view, and that monitor
+is back to normal.
+
+13
+00:01:01,780 --> 00:01:04,300
+Geisterhand is not another AI.
+
+14
+00:01:04,380 --> 00:01:08,300
+It's an extension of yours,
+connected through MCP.
+
+15
+00:01:08,380 --> 00:01:13,600
+It can read windows, click and type,
+open programs, and wait for downloads.
+
+16
+00:01:13,680 --> 00:01:17,020
+You can step in, or stop it,
+at any time.
+
+17
+00:01:18,870 --> 00:01:25,230
+So while you play or work, it could compare prices,
+fill in a form, or collect your invoices.
+
+18
+00:01:26,880 --> 00:01:31,940
+All you need is Windows, one monitor,
+and an AI app like Claude.
+
+19
+00:01:33,880 --> 00:01:37,500
+Geisterhand.
+A hidden screen for your AI.

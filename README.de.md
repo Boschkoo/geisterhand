@@ -8,6 +8,8 @@
 
 ![Du spielst auf deinem Bildschirm, die KI füllt auf ihrem versteckten Bildschirm eine Tabelle aus](docs/demo.gif)
 
+**Video (englisch gesprochen):** [30 Sekunden](https://github.com/Boschkoo/geisterhand/raw/main/video/geisterhand-short.mp4) · [lange Fassung, 98 Sekunden](https://github.com/Boschkoo/geisterhand/raw/main/video/geisterhand.mp4), deutsche Untertitel im Ordner `video`
+
 Geisterhand ist ein MCP-Server für Windows. Ein Assistent wie Claude kann damit Windows-Programme als Text lesen und bedienen, ohne deine echte Maus zu bewegen oder dir den Fokus zu nehmen. Gearbeitet wird auf Wunsch auf einem eigenen Windows-Desktop, den du nur siehst, wenn du willst.
 
 > **Stand: Testphase.** Gebaut und benutzt von einer Person unter Windows 11. Das Fenster gibt es auf Deutsch und Englisch, umschaltbar über die Flaggen unten links.
