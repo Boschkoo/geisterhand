@@ -302,7 +302,7 @@ namespace Geisterhand
         [DllImport("user32.dll")] static extern uint GetMenuItemID(IntPtr hMenu, int pos);
         [DllImport("user32.dll")] static extern uint GetMenuState(IntPtr hMenu, uint item, uint flags);
         [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern int GetMenuStringW(IntPtr hMenu, uint item, StringBuilder text, int max, uint flags);
-        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindowExW(IntPtr parent, IntPtr after, string klasse, string titel);
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindowExW(IntPtr parent, IntPtr after, string klasse, string titel);
         [DllImport("user32.dll")] static extern bool GetKeyboardState(byte[] zustand);
         [DllImport("user32.dll")] static extern bool SetKeyboardState(byte[] zustand);
 

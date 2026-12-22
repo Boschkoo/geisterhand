@@ -44,6 +44,7 @@ namespace Geisterhand
             // Das Bild geht in einem Zug auf den Schirm, da flackert nichts. Nur mit Hinweistext wird gepuffert (OnPaint).
 
             BaueMenue();
+            leistenTakt.Tick += (o, a) => LeisteStellen(false);
 
             new Thread(BildFaden) { IsBackground = true }.Start();
             new Thread(EingabeFaden) { IsBackground = true }.Start();
@@ -64,7 +65,7 @@ namespace Geisterhand
         }
 
         protected override bool ShowWithoutActivation { get { return Environment.GetEnvironmentVariable("GEISTERHAND_LEISE") == "1"; } }
-        protected override void OnShown(EventArgs e) { base.OnShown(e); Bounds = monitor.Bounds; UeberDieLeiste(true); Wecke(); }
+        protected override void OnShown(EventArgs e) { base.OnShown(e); Bounds = monitor.Bounds; UeberDieLeiste(true); if (!monitor.Primary) leistenTakt.Start(); Wecke(); }
         protected override void OnActivated(EventArgs e) { base.OnActivated(e); UeberDieLeiste(true); }
 
         /// <summary>Sagt Windows, dass dies ein Vollbild ist: Startleiste und Uhr dieses Monitors gehen dann dahinter. Die Leisten der anderen Monitore bleiben.</summary>
@@ -81,6 +82,24 @@ namespace Geisterhand
             }
             catch (Exception ex) { Program.Log("Vollbild: Startleiste bleibt vorn: " + ex.Message); }
             finally { if (o != null) try { System.Runtime.InteropServices.Marshal.ReleaseComObject(o); } catch { } }
+        }
+
+        // Liegt ein anderes Fenster vor dem Vollbild, holt Windows die Leiste wieder nach vorn. Auf Nebenmonitoren geht sie dann
+        // erneut dahinter. Auf dem Hauptmonitor nicht: Dort braucht der Nutzer sie, sobald er zu einem anderen Programm wechselt.
+        readonly System.Windows.Forms.Timer leistenTakt = new System.Windows.Forms.Timer { Interval = 500 };
+
+        /// <summary>Stellt die Startleiste dieses Nebenmonitors hinter das Vollbild (oder beim Beenden wieder nach vorn).</summary>
+        void LeisteStellen(bool nachVorn)
+        {
+            if (monitor.Primary || !nachVorn && (!IsHandleCreated || !Visible || WindowState == FormWindowState.Minimized)) return;
+            for (IntPtr l = IntPtr.Zero; (l = Win.FindWindowExW(IntPtr.Zero, l, "Shell_SecondaryTrayWnd", null)) != IntPtr.Zero; )
+            {
+                RECT r;
+                if (!Win.GetWindowRect(l, out r) || !monitor.Bounds.Contains((r.Left + r.Right) / 2, (r.Top + r.Bottom) / 2)) continue;
+                bool vorn = (Win.GetWindowLongW(l, -20) & 8) != 0;                          // WS_EX_TOPMOST
+                if (vorn == nachVorn || !nachVorn && Win.GetForegroundWindow() == l) continue;      // der Nutzer ist gerade in der Leiste
+                Win.SetWindowPos(l, nachVorn ? (IntPtr)(-1) : Handle, 0, 0, 0, 0, 0x4013);    // Lage und Größe bleiben, kein Fokus, nicht auf Windows warten
+            }
         }
 
         [System.Runtime.InteropServices.ComImport, System.Runtime.InteropServices.Guid("56FDF344-FD6D-11d0-958A-006097C9A090")]
@@ -100,7 +119,7 @@ namespace Geisterhand
         protected override void OnHandleCreated(EventArgs e) { base.OnHandleCreated(e); griff = Handle; }
         protected override void OnHandleDestroyed(EventArgs e) { griff = IntPtr.Zero; base.OnHandleDestroyed(e); }
         protected override void OnDpiChanged(DpiChangedEventArgs e) { e.Cancel = true; base.OnDpiChanged(e); }
-        protected override void OnFormClosed(FormClosedEventArgs e) { zu = true; strom.Beende(); Wecke(); post.CompleteAdding(); base.OnFormClosed(e); }
+        protected override void OnFormClosed(FormClosedEventArgs e) { zu = true; leistenTakt.Dispose(); LeisteStellen(true); strom.Beende(); Wecke(); post.CompleteAdding(); base.OnFormClosed(e); }
         protected override void Dispose(bool disposing) { if (disposing) menue.Dispose(); base.Dispose(disposing); }
 
         void Wecke() { try { weck.Set(); } catch (ObjectDisposedException) { } }
