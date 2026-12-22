@@ -25,3 +25,5 @@
 !/video/*.mp4
 *.user
 *.bak*
+!/server.json
+!/mcpb/

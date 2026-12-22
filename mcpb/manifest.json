@@ -1,0 +1,23 @@
+{
+  "manifest_version": "0.3",
+  "name": "geisterhand",
+  "display_name": "Geisterhand",
+  "version": "0.13.3",
+  "description": "Gives your AI its own hidden Windows desktop, so it can work while you keep using your PC.",
+  "long_description": "Geisterhand gives an AI its own hidden Windows desktop. It reads windows and web pages as text, clicks and types there, without touching your mouse, keyboard or focus. It gives an AI wide access to your PC: please read the notes on GitHub before you use it. It is not a sandbox.",
+  "author": { "name": "Boschkoo", "url": "https://github.com/Boschkoo" },
+  "repository": { "type": "git", "url": "https://github.com/Boschkoo/geisterhand" },
+  "homepage": "https://geisterhand.tech",
+  "documentation": "https://github.com/Boschkoo/geisterhand#readme",
+  "support": "https://github.com/Boschkoo/geisterhand/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/geisterhand.exe",
+    "mcp_config": { "command": "${__dirname}/server/geisterhand.exe", "args": ["mcp"], "env": {} }
+  },
+  "tools_generated": true,
+  "keywords": ["windows", "computer-use", "desktop-automation", "ui-automation"],
+  "license": "MIT",
+  "compatibility": { "platforms": ["win32"] }
+}
