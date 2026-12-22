@@ -3,14 +3,14 @@
   "name": "io.github.Boschkoo/geisterhand",
   "title": "Geisterhand",
   "description": "Gives your AI its own hidden Windows desktop, so it can work while you keep using your PC.",
-  "version": "0.13.3",
+  "version": "0.13.4",
   "websiteUrl": "https://geisterhand.tech",
   "repository": { "url": "https://github.com/Boschkoo/geisterhand", "source": "github" },
   "packages": [
     {
       "registryType": "mcpb",
-      "identifier": "https://github.com/Boschkoo/geisterhand/releases/download/v0.13.3/geisterhand-0.13.3.mcpb",
-      "fileSha256": "1fd452f06fd9c0a8a45df36c84ff2c1af1bd422fa8b617d64edcbae6de94960c",
+      "identifier": "https://github.com/Boschkoo/geisterhand/releases/download/v0.13.4/geisterhand-0.13.4.mcpb",
+      "fileSha256": "4ea7a709812123a53a34f204aefc0deb6f0a6a03a73013680e325c1ee715e300",
       "transport": { "type": "stdio" }
     }
   ]
