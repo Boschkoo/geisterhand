@@ -73,6 +73,17 @@ Claude Desktop: add this to `%APPDATA%\Claude\claude_desktop_config.json` with y
 
 Grok CLI, Codex CLI, Gemini CLI, Cursor and VS Code: see [docs/ANBINDUNG.md](docs/ANBINDUNG.md). It also says which steps have been checked. The assistant has to run on your PC; a chat that only runs on a website cannot reach Geisterhand.
 
+## Plugin for Claude Code
+
+The [Geisterhand plugin](https://github.com/Boschkoo/geisterhand-plugin) sets up the connection and the skill in one go. Put `geisterhand.exe` in place first, then run this in Claude Code:
+
+```
+/plugin marketplace add Boschkoo/geisterhand-plugin
+/plugin install geisterhand@boschkoo
+```
+
+Claude Code asks where `geisterhand.exe` is.
+
 ## Skill for Claude Code
 
 `skills/geisterhand` is a short guide that tells Claude when and how to use Geisterhand. Copy the folder to `%USERPROFILE%\.claude\skills\geisterhand`, or to `.claude\skills\geisterhand` in a project. The MCP server above must be connected as well.
