@@ -6,7 +6,7 @@
 
 [English version](README.md) · [geisterhand.tech](https://geisterhand.tech/)
 
-![Das Geisterhand-Fenster mit dem Live-Bild des versteckten Bildschirms](docs/window.png)
+![Du spielst auf deinem Bildschirm, die KI füllt auf ihrem versteckten Bildschirm eine Tabelle aus](docs/demo.gif)
 
 Geisterhand ist ein MCP-Server für Windows. Ein Assistent wie Claude kann damit Windows-Programme als Text lesen und bedienen, ohne deine echte Maus zu bewegen oder dir den Fokus zu nehmen. Gearbeitet wird auf Wunsch auf einem eigenen Windows-Desktop, den du nur siehst, wenn du willst.
 
@@ -38,7 +38,7 @@ Geisterhand gibt einer KI weitreichenden Zugriff auf deinen PC. Ohne Sperrliste 
 
 ## Herunterladen
 
-Eine fertige `geisterhand.exe` liegt unter [Releases](https://github.com/Boschkoo/geisterhand/releases). .NET ist mit drin, du musst nichts installieren. Die Datei ist nicht signiert, deshalb kann Windows beim ersten Start warnen.
+[**geisterhand.exe herunterladen**](https://github.com/Boschkoo/geisterhand/raw/main/download/geisterhand.exe) (70 MB, Version 0.13.2). Leg sie in einen Ordner deiner Wahl und starte sie. .NET ist mit drin, du musst nichts installieren. Die Datei ist nicht signiert, deshalb kann Windows beim ersten Start warnen.
 
 ## Bauen
 

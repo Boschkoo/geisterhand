@@ -9,12 +9,14 @@
 !/README.de.md
 !/LICENSE
 !/docs/
+!/download/
 !/skills/
 !/tests/
 
 # Auch in den erlaubten Ordnern nie
 *.log
 *.exe
+!/download/geisterhand.exe
 *.dll
 *.pdb
 *.mp4

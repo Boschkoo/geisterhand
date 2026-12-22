@@ -6,7 +6,7 @@
 
 [Deutsche Fassung](README.de.md) · [geisterhand.tech](https://geisterhand.tech/)
 
-![The Geisterhand window with the live view of the hidden screen](docs/window.png)
+![You play on your screen while the AI fills in a spreadsheet on its hidden screen](docs/demo.gif)
 
 Geisterhand ("ghost hand") is an MCP server for Windows. It lets an assistant such as Claude read and operate Windows programs as text, without moving your real mouse or taking your focus. Work can happen on a separate Windows desktop that you never see unless you want to.
 
@@ -38,7 +38,7 @@ Geisterhand gives an AI wide access to your PC. By default it can reach every wi
 
 ## Download
 
-A ready-made `geisterhand.exe` is under [Releases](https://github.com/Boschkoo/geisterhand/releases). It includes .NET, so there is nothing to install. The file is not signed, so Windows may warn you the first time you start it.
+[**Download geisterhand.exe**](https://github.com/Boschkoo/geisterhand/raw/main/download/geisterhand.exe) (70 MB, version 0.13.2). Put it in a folder of your choice and start it. It includes .NET, so there is nothing to install. The file is not signed, so Windows may warn you the first time you start it.
 
 ## Build
 
