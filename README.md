@@ -16,7 +16,7 @@ Geisterhand is new and has only been tested on one PC with Windows 11 so far. If
 
 ## Download
 
-[**Download geisterhand.exe**](https://github.com/Boschkoo/geisterhand/raw/main/download/geisterhand.exe) (70 MB, version 0.13.3). Put it in a folder of your choice and start it. It includes .NET, so there is nothing to install. The file is not signed, so Windows may warn you the first time you start it.
+[**Download geisterhand.exe**](https://github.com/Boschkoo/geisterhand/releases/latest/download/geisterhand.exe) (70 MB, version 0.13.3). Put it in a folder of your choice and start it. It includes .NET, so there is nothing to install. The file is not signed, so Windows may warn you the first time you start it.
 
 ## What it does
 
