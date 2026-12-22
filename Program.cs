@@ -25,7 +25,7 @@ namespace Geisterhand
 
     static class Program
     {
-        public const string Version = "0.13.3";
+        public const string Version = "0.13.4";
 
         public static readonly string Ordner =
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Geisterhand");
@@ -144,6 +144,23 @@ namespace Geisterhand
 
         [STAThread]
         static int Main(string[] args)
+        {
+            // Bedienen kann Geisterhand nur Windows. Auf anderen Systemen (zum Beispiel auf den Prüfservern von MCP-Verzeichnissen)
+            // zeigt der MCP-Anschluss nur, welche Werkzeuge es gibt; jeder Aufruf antwortet, dass Windows nötig ist.
+            // Dieser Teil darf nichts von Windows Forms erwähnen, sonst startet er dort nicht.
+            if (!OperatingSystem.IsWindows())
+            {
+                if (args.Length == 0 || args[0] != "mcp") { Console.Error.WriteLine(Mcp.NurWindows); return 1; }
+                Directory.CreateDirectory(Ordner);
+                for (int i = 1; i < args.Length - 1; i++) if (args[i] == "--sprache") Sprache.Fest(args[i + 1] == "en");
+                Mcp.Lauf();
+                return 0;
+            }
+            return Windows(args);
+        }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        static int Windows(string[] args)
         {
             try { Win.SetProcessDpiAwarenessContext((IntPtr)(-4)); } catch { }
             Directory.CreateDirectory(Ordner);

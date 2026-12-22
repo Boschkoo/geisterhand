@@ -46,6 +46,8 @@ Geisterhand gives an AI wide access to your PC. By default it can reach every wi
 
 You need Windows 10 or 11 (64 bit) and the [.NET 10 SDK](https://dotnet.microsoft.com/download). There are no other dependencies. Geisterhand itself uses about 100 MB of memory (measured on one PC with Windows 11); the programs it opens come on top. Windows 10 has not been tested yet.
 
+On Linux the MCP server starts, but only so that directories can list its tools. It cannot run any of them there; every call answers that Windows is needed.
+
 ```
 dotnet publish Geisterhand.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o programm
 ```

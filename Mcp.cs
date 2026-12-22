@@ -73,7 +73,8 @@ namespace Geisterhand
             var inhalt = new JsonArray();
             Ergebnis e;
             var o = a.Angaben as JsonObject;
-            if (a.Angaben != null && o == null)
+            if (!OperatingSystem.IsWindows()) e = new Ergebnis { Fehler = true, Text = NurWindows };
+            else if (a.Angaben != null && o == null)
                 e = new Ergebnis { Fehler = true, Text = Fehlerhilfe.Ergaenze("Fehler: Unbekannte Form der Angaben (arguments). Es muss ein Objekt sein.", false) };
             else
             {
@@ -131,7 +132,13 @@ namespace Geisterhand
 
         static JsonObject Ich() { return new JsonObject { ["name"] = "geisterhand", ["version"] = Program.Version }; }
 
-        static string Hinweise() { return (Monitore.Anweisung() + "\n\n" + Anleitung.Kurz).Trim(); }
+        /// <summary>Antwort auf jeden Aufruf außerhalb von Windows, dort laufen nur die Prüfserver der Verzeichnisse.</summary>
+        public const string NurWindows = "Geisterhand needs Windows 10 or 11. On this system it only lists its tools and cannot run them. Nothing was done.";
+
+        static string Hinweise() { return OperatingSystem.IsWindows() ? HinweiseWindows() : Anleitung.Kurz; }
+
+        [System.Runtime.CompilerServices.MethodImpl(System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+        static string HinweiseWindows() { return (Monitore.Anweisung() + "\n\n" + Anleitung.Kurz).Trim(); }
 
         /// <summary>Ab 2026-07-28 Pflicht: wie lange die KI-Anwendung die Antwort aufheben darf. Kurz, weil der Nutzer Sprache und Bildschirm umstellen kann.</summary>
         static JsonObject Haltbar(JsonObject o)

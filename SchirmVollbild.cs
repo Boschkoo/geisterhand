@@ -64,7 +64,39 @@ namespace Geisterhand
         }
 
         protected override bool ShowWithoutActivation { get { return Environment.GetEnvironmentVariable("GEISTERHAND_LEISE") == "1"; } }
-        protected override void OnShown(EventArgs e) { base.OnShown(e); Bounds = monitor.Bounds; Wecke(); }
+        protected override void OnShown(EventArgs e) { base.OnShown(e); Bounds = monitor.Bounds; UeberDieLeiste(true); Wecke(); }
+        protected override void OnActivated(EventArgs e) { base.OnActivated(e); UeberDieLeiste(true); }
+
+        /// <summary>Sagt Windows, dass dies ein Vollbild ist: Startleiste und Uhr dieses Monitors gehen dann dahinter. Die Leisten der anderen Monitore bleiben.</summary>
+        void UeberDieLeiste(bool an)
+        {
+            if (!IsHandleCreated) return;
+            object o = null;
+            try
+            {
+                o = new TaskbarList();
+                var leiste = (ITaskbarList2)o;
+                leiste.HrInit();
+                leiste.MarkFullscreenWindow(Handle, an);
+            }
+            catch (Exception ex) { Program.Log("Vollbild: Startleiste bleibt vorn: " + ex.Message); }
+            finally { if (o != null) try { System.Runtime.InteropServices.Marshal.ReleaseComObject(o); } catch { } }
+        }
+
+        [System.Runtime.InteropServices.ComImport, System.Runtime.InteropServices.Guid("56FDF344-FD6D-11d0-958A-006097C9A090")]
+        class TaskbarList { }
+
+        [System.Runtime.InteropServices.ComImport, System.Runtime.InteropServices.Guid("602D4995-B13A-429b-A66E-1935E44F4317"),
+         System.Runtime.InteropServices.InterfaceType(System.Runtime.InteropServices.ComInterfaceType.InterfaceIsIUnknown)]
+        interface ITaskbarList2
+        {
+            void HrInit();
+            void AddTab(IntPtr h);
+            void DeleteTab(IntPtr h);
+            void ActivateTab(IntPtr h);
+            void SetActiveAlt(IntPtr h);
+            void MarkFullscreenWindow(IntPtr h, [System.Runtime.InteropServices.MarshalAs(System.Runtime.InteropServices.UnmanagedType.Bool)] bool vollbild);
+        }
         protected override void OnHandleCreated(EventArgs e) { base.OnHandleCreated(e); griff = Handle; }
         protected override void OnHandleDestroyed(EventArgs e) { griff = IntPtr.Zero; base.OnHandleDestroyed(e); }
         protected override void OnDpiChanged(DpiChangedEventArgs e) { e.Cancel = true; base.OnDpiChanged(e); }

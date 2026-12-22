@@ -46,6 +46,8 @@ Geisterhand gibt einer KI weitreichenden Zugriff auf deinen PC. Ohne Sperrliste 
 
 Du brauchst Windows 10 oder 11 (64 Bit) und das [.NET 10 SDK](https://dotnet.microsoft.com/download). Mehr nicht. Geisterhand selbst braucht rund 100 MB Arbeitsspeicher (gemessen auf einem PC mit Windows 11), dazu kommen die Programme, die es öffnet. Auf Windows 10 ist es noch nicht getestet.
 
+Unter Linux startet der MCP-Anschluss zwar, aber nur, damit Verzeichnisse seine Werkzeuge auflisten können. Ausführen kann er dort keins; jeder Aufruf antwortet, dass Windows nötig ist.
+
 ```
 dotnet publish Geisterhand.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -o programm
 ```
