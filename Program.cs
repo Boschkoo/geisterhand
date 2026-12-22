@@ -25,7 +25,7 @@ namespace Geisterhand
 
     static class Program
     {
-        public const string Version = "0.13.2";
+        public const string Version = "0.13.3";
 
         public static readonly string Ordner =
             Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Geisterhand");

@@ -1136,7 +1136,8 @@ namespace Geisterhand
             if (m == null || Monitore.Offen || zweit) return;
             try { if (Win.Liste().Any(f => f.Titel == SchirmVollbild.Titel)) return; } catch { }
             SchirmVollbild.Oeffne(m);
-            if (!leise) NachOben();
+            // Der versteckte Bildschirm füllt den Monitor. Dieses Fenster legt sich dafür in die Taskleiste, sonst läge es mitten davor.
+            WindowState = FormWindowState.Minimized;
         }
 
         /// <summary>Dieses Fenster ersetzt ein anderes, weil der Nutzer die Sprache umgestellt hat.</summary>

@@ -10,9 +10,13 @@
 
 **Video (englisch gesprochen):** [30 Sekunden](https://github.com/Boschkoo/geisterhand/raw/main/video/geisterhand-short.mp4) · [lange Fassung, 98 Sekunden](https://github.com/Boschkoo/geisterhand/raw/main/video/geisterhand.mp4), deutsche Untertitel im Ordner `video`
 
-Geisterhand ist ein MCP-Server für Windows. Ein Assistent wie Claude kann damit Windows-Programme als Text lesen und bedienen, ohne deine echte Maus zu bewegen oder dir den Fokus zu nehmen. Gearbeitet wird auf Wunsch auf einem eigenen Windows-Desktop, den du nur siehst, wenn du willst.
+Geisterhand gibt deiner KI einen eigenen, unsichtbaren Windows-Desktop. Dort öffnet sie Programme und Websites, liest Knöpfe und Felder als Text, klickt und tippt. Du spielst oder arbeitest ungestört weiter. Es läuft mit Claude und anderen KI-Anwendungen, die MCP können.
 
-> **Stand: Testphase.** Gebaut und benutzt von einer Person unter Windows 11. Das Fenster gibt es auf Deutsch und Englisch, umschaltbar über die Flaggen unten links.
+Geisterhand ist neu und bisher nur auf einem PC mit Windows 11 getestet. Wenn etwas nicht klappt, [melde es bitte](https://github.com/Boschkoo/geisterhand/issues).
+
+## Herunterladen
+
+[**geisterhand.exe herunterladen**](https://github.com/Boschkoo/geisterhand/raw/main/download/geisterhand.exe) (70 MB, Version 0.13.3). Leg sie in einen Ordner deiner Wahl und starte sie. .NET ist mit drin, du musst nichts installieren. Die Datei ist nicht signiert, deshalb kann Windows beim ersten Start warnen.
 
 ## Was es kann
 
@@ -37,10 +41,6 @@ Geisterhand gibt einer KI weitreichenden Zugriff auf deinen PC. Ohne Sperrliste 
 - Sicherheitsabfragen von Windows (Admin-Rechte, Anmeldung) kann die KI nie beantworten.
 - **Der Admin-Modus** ist von Haus aus aus und endet nach einer Stunde oder sobald Geisterhand geschlossen wird. Solange er an ist, könnte jedes Programm unter deinem Konto über Geisterhand an Admin-Fenster kommen. Befehlszeilen und die Registrierung bleiben dort gesperrt. Schalte ihn nur so lange ein, wie du ihn brauchst.
 - Verlauf und Fehlerberichte bleiben auf deinem PC in `%LOCALAPPDATA%\Geisterhand`. Es wird nichts verschickt.
-
-## Herunterladen
-
-[**geisterhand.exe herunterladen**](https://github.com/Boschkoo/geisterhand/raw/main/download/geisterhand.exe) (70 MB, Version 0.13.2). Leg sie in einen Ordner deiner Wahl und starte sie. .NET ist mit drin, du musst nichts installieren. Die Datei ist nicht signiert, deshalb kann Windows beim ersten Start warnen.
 
 ## Bauen
 
