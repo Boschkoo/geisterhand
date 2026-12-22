@@ -86,3 +86,7 @@ Grok CLI, Codex CLI, Gemini CLI, Cursor und VS Code: siehe [docs/ANBINDUNG.md](d
 
 - Spiele und Programme, die nur auf die echte Maus reagieren, lassen sich nicht bedienen.
 - Programme, die als Administrator laufen, sind nur erreichbar, wenn du den Admin-Modus einschaltest.
+
+## Lizenz
+
+Von [Boschkoo](https://github.com/Boschkoo). [MIT-Lizenz](LICENSE): benutzen, verändern und weitergeben ist erlaubt, solange der Urhebervermerk dabeibleibt.

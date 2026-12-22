@@ -10,7 +10,14 @@
     <ApplicationIcon>geisterhand.ico</ApplicationIcon>
     <AssemblyName>geisterhand</AssemblyName>
     <RootNamespace>Geisterhand</RootNamespace>
-    <Version>0.13.1</Version>
+    <Version>0.13.2</Version>
+    <Authors>Boschkoo</Authors>
+    <Company>Boschkoo</Company>
+    <Product>Geisterhand</Product>
+    <Description>Geisterhand</Description>
+    <Copyright>Copyright (c) 2026 Boschkoo (MIT)</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/Boschkoo/geisterhand</RepositoryUrl>
     <SatelliteResourceLanguages>de</SatelliteResourceLanguages>
     <NoWarn>$(NoWarn);CA1416;WFAC010</NoWarn>
   </PropertyGroup>

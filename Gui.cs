@@ -675,6 +675,7 @@ namespace Geisterhand
             using (var t = new SolidBrush(Stil.NachtText))
             {
                 g.DrawString("Version " + Program.Version, f2, t, D(65), D(24) + h1 - D(1));
+                g.DrawString(Sprache.T("von Boschkoo"), f2, t, D(65), D(24) + h1 - D(1) + f2.GetHeight(g));
                 string fuss = Sprache.T("Strg + Alt + Pause hält die KI sofort an.");
                 float br = Width - D(44);
                 SizeF m = g.MeasureString(fuss, f2, (int)br);
@@ -1709,6 +1710,8 @@ namespace Geisterhand
             Frage(Sprache.T("Was macht Geisterhand?"),
                 Sprache.T("Geisterhand lässt eine KI wie Claude deine Windows-Programme bedienen: Fenster lesen, Knöpfe drücken, Texte eintragen, Programme starten. ") +
                 Sprache.T("Deine Maus und deine Tastatur bleiben dabei frei. Du kannst nebenher weiterarbeiten oder spielen."));
+            Frage(Sprache.T("Von wem ist Geisterhand?"),
+                Sprache.T("Geisterhand ist von Boschkoo. Der Code steht offen auf GitHub: github.com/Boschkoo/geisterhand. Du darfst ihn benutzen, verändern und weitergeben, solange der Vermerk auf Boschkoo dabeibleibt (MIT-Lizenz)."));
             Frage(Sprache.T("Wie halte ich die KI sofort an?"),
                 Sprache.T("Mit dem Knopf „Anhalten“ oben oder mit Strg + Alt + Pause. Solange angehalten ist, kann die KI nichts lesen und nichts bedienen. ") +
                 Sprache.T("Mit „Freigeben“ geht es weiter. Die Tastenkombination wirkt, solange dieses Fenster geöffnet ist. Minimiert reicht."));
