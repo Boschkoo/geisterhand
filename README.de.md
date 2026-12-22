@@ -40,7 +40,7 @@ Geisterhand gibt einer KI weitreichenden Zugriff auf deinen PC. Ohne Sperrliste 
 - Meldest du dich auf dem versteckten Bildschirm bei einer Website an, kann auch die KI diese Anmeldung nutzen.
 - Sicherheitsabfragen von Windows (Admin-Rechte, Anmeldung) kann die KI nie beantworten.
 - **Der Admin-Modus** ist von Haus aus aus und endet nach einer Stunde oder sobald Geisterhand geschlossen wird. Solange er an ist, könnte jedes Programm unter deinem Konto über Geisterhand an Admin-Fenster kommen. Befehlszeilen und die Registrierung bleiben dort gesperrt. Schalte ihn nur so lange ein, wie du ihn brauchst.
-- Verlauf und Fehlerberichte bleiben auf deinem PC in `%LOCALAPPDATA%\Geisterhand`. Es wird nichts verschickt.
+- Verlauf und Fehlerberichte bleiben auf deinem PC in `%LOCALAPPDATA%\Geisterhand`. Es wird nichts verschickt. Das Programm fragt zwar schon, ob es in einer späteren Version Fehlerberichte senden darf; bisher wird aber nichts gesendet, auch wenn du zustimmst.
 
 ## Bauen
 

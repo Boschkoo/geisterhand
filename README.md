@@ -40,7 +40,7 @@ Geisterhand gives an AI wide access to your PC. By default it can reach every wi
 - After you sign in to a website on the hidden screen, the assistant can use that session too.
 - Windows security prompts (administrator rights, sign-in) can never be answered by the assistant.
 - **Admin mode** is off by default and ends after an hour or as soon as Geisterhand is closed. While it is on, any program running under your account could use Geisterhand to reach administrator windows. Command lines and the registry editor stay blocked there. Switch it on only for as long as you need it.
-- History and error reports stay on your PC in `%LOCALAPPDATA%\Geisterhand`. Nothing is sent anywhere.
+- History and error reports stay on your PC in `%LOCALAPPDATA%\Geisterhand`. Nothing is sent anywhere. The program already asks whether it may send error reports in a later version; so far nothing is sent, even if you agree.
 
 ## Build
 
