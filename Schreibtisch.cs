@@ -183,7 +183,7 @@ namespace Geisterhand
         }
 
         /// <summary>Das Programmsymbol aus der exe, einmal geholt und gemerkt (auch, wenn es keines gibt).</summary>
-        static Bitmap Symbol(Fenster f)
+        public static Bitmap Symbol(Fenster f)
         {
             string schluessel = f.Prozess ?? "";
             Bitmap b;

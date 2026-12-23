@@ -27,6 +27,7 @@ namespace Geisterhand
         readonly DateTime seit = DateTime.Now;
         volatile bool hinweisWeg;
         volatile string fehler = "";
+        readonly Randleiste rand;                                      // die minimierten Fenster am rechten Rand
 
         public SchirmVollbild(Screen wohin)
         {
@@ -43,6 +44,8 @@ namespace Geisterhand
             // Ohne OptimizedDoubleBuffer: WinForms legte sonst für jedes Bild einen Zwischenspeicher in Bildschirmgröße an.
             // Das Bild geht in einem Zug auf den Schirm, da flackert nichts. Nur mit Hinweistext wird gepuffert (OnPaint).
 
+            rand = new Randleiste(monitor, strom, Ziel, h => Rein(new JsonObject { ["a"] = "w", ["h"] = h.ToInt64() }), t => { fehler = t; Bildleitung.Auffrischen(griff, new Rectangle(0, 0, 32767, 32767)); });
+            Controls.Add(rand);
             BaueMenue();
             leistenTakt.Tick += (o, a) => LeisteStellen(false);
 
@@ -51,7 +54,7 @@ namespace Geisterhand
         }
 
         /// <summary>Nach einem Sprachwechsel: nur die Beschriftungen erneuern, die Ansicht bleibt offen.</summary>
-        public static void NeueSprache() { if (IstOffen) { offen.BaueMenue(); offen.Invalidate(); } }
+        public static void NeueSprache() { if (IstOffen) { offen.BaueMenue(); offen.rand.Beschrifte(); offen.Invalidate(); } }
 
         void BaueMenue()
         {
@@ -65,7 +68,8 @@ namespace Geisterhand
         }
 
         protected override bool ShowWithoutActivation { get { return Environment.GetEnvironmentVariable("GEISTERHAND_LEISE") == "1"; } }
-        protected override void OnShown(EventArgs e) { base.OnShown(e); Bounds = monitor.Bounds; UeberDieLeiste(true); if (!monitor.Primary) leistenTakt.Start(); Wecke(); }
+        protected override void OnShown(EventArgs e) { base.OnShown(e); Bounds = monitor.Bounds; UeberDieLeiste(true); if (!monitor.Primary) leistenTakt.Start(); rand.Starte(); Wecke(); }
+        protected override void OnResize(EventArgs e) { base.OnResize(e); if (rand != null && IsHandleCreated) rand.ElternGroesse(); }
         protected override void OnActivated(EventArgs e) { base.OnActivated(e); UeberDieLeiste(true); }
 
         /// <summary>Sagt Windows, dass dies ein Vollbild ist: Startleiste und Uhr dieses Monitors gehen dann dahinter. Die Leisten der anderen Monitore bleiben.</summary>
@@ -176,6 +180,7 @@ namespace Geisterhand
                         int hoehe = strom.Hoehe;
                         takt.Ergebnis(hoehe == 0 ? 0 : (double)neu.Height / hoehe, strom.KostenMs + malMs);
                         if (!neu.IsEmpty) Zeige(neu, hoehe);
+                        rand.BildDa(!neu.IsEmpty, start);
                         if (!hinweisWeg && (DateTime.Now - seit).TotalSeconds > 6) { hinweisWeg = true; Bildleitung.Auffrischen(griff, new Rectangle(Point.Empty, ClientSize)); }
                         letzteStoerung = null;
                     }

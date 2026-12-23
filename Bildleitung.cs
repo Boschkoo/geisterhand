@@ -158,6 +158,29 @@ namespace Geisterhand
             }
         }
 
+        /// <summary>Ein verkleinertes Bild von einem Teil des versteckten Bildschirms. wo zählt in dessen Bildpunkten, ganz ist seine Größe. null = es gibt keins.</summary>
+        public Bitmap Ausschnitt(Rectangle wo, Size ganz, Size hoechstens)
+        {
+            wo.Intersect(new Rectangle(Point.Empty, ganz));
+            if (wo.Width < 40 || wo.Height < 30) return null;
+            float klein = Math.Min(1f, Math.Min((float)hoechstens.Width / wo.Width, (float)hoechstens.Height / wo.Height));
+            var b = new Bitmap(Math.Max(1, (int)(wo.Width * klein)), Math.Max(1, (int)(wo.Height * klein)), PixelFormat.Format32bppRgb);
+            lock (schloss)
+            {
+                if (flaeche == null) { b.Dispose(); return null; }
+                if (huelle == null) huelle = new Bitmap(flaeche.Breite, flaeche.Hoehe, flaeche.Zeile, PixelFormat.Format32bppRgb, flaeche.Punkte);
+                float fx = (float)flaeche.Breite / ganz.Width, fy = (float)flaeche.Hoehe / ganz.Height;
+                using (var g = Graphics.FromImage(b))
+                {
+                    g.CompositingMode = CompositingMode.SourceCopy;
+                    g.InterpolationMode = InterpolationMode.HighQualityBilinear;
+                    g.PixelOffsetMode = PixelOffsetMode.Half;
+                    g.DrawImage(huelle, new Rectangle(Point.Empty, b.Size), wo.X * fx, wo.Y * fy, wo.Width * fx, wo.Height * fy, GraphicsUnit.Pixel);
+                }
+            }
+            return b;
+        }
+
         /// <summary>Höhe des Bildes in Punkten, 0 = es gibt keins.</summary>
         public int Hoehe { get { lock (schloss) return flaeche == null ? 0 : flaeche.Hoehe; } }
 

@@ -55,6 +55,7 @@ namespace Geisterhand
                         case "u": Hoch(p, I(o, "b")); break;
                         case "r": Rad(p, I(o, "n")); break;
                         case "k": Taste(I(o, "v"), I(o, "s") == 1, I(o, "l") == 1, I(o, "g") == 1); break;
+                        case "w": Vorholen((IntPtr)(o["h"] == null ? 0L : (long)o["h"])); break;
                         case "c": { string s = (string)o["t"]; IntPtr z = TastenZiel(); if (z != IntPtr.Zero) foreach (char c in s ?? "") Win.ZeichenPost(z, c); break; }
                     }
                 }
@@ -322,6 +323,14 @@ namespace Geisterhand
             if (Win.IsIconic(h)) { ShowWindowAsync(h, 9); Thread.Sleep(80); NachOben(h); return; }
             var vorn = Schirm.Gemalte().FirstOrDefault(f => !f.Mini && !string.IsNullOrEmpty(f.Titel));
             if (vorn != null && vorn.H == h) Verkleinern(h); else NachOben(h);
+        }
+
+        /// <summary>Holt ein Fenster aus der Leiste am rechten Rand zurück. Nur Fenster des versteckten Bildschirms.</summary>
+        static void Vorholen(IntPtr h)
+        {
+            if (!Schirm.Gemalte().Any(f => f.H == h)) return;
+            if (Win.IsIconic(h)) { ShowWindowAsync(h, 9); Thread.Sleep(80); }
+            NachOben(h);
         }
 
         // ------------------------------------------------------------ Tastatur
