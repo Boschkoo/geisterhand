@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "geisterhand",
   "display_name": "Geisterhand",
-  "version": "0.13.4",
+  "version": "0.13.5",
   "description": "Gives your AI its own hidden Windows desktop, so it can work while you keep using your PC.",
   "long_description": "Geisterhand gives an AI its own hidden Windows desktop. It reads windows and web pages as text, clicks and types there, without touching your mouse, keyboard or focus. It gives an AI wide access to your PC: please read the notes on GitHub before you use it. It is not a sandbox.",
   "author": { "name": "Boschkoo", "url": "https://github.com/Boschkoo" },

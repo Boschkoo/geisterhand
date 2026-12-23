@@ -16,7 +16,7 @@ Geisterhand ist neu und bisher nur auf einem PC mit Windows 11 getestet. Wenn et
 
 ## Herunterladen
 
-[**geisterhand.exe herunterladen**](https://github.com/Boschkoo/geisterhand/releases/latest/download/geisterhand.exe) (70 MB, Version 0.13.4). Leg sie in einen Ordner deiner Wahl und starte sie. .NET ist mit drin, du musst nichts installieren. Die Datei ist nicht signiert, deshalb kann Windows beim ersten Start warnen.
+[**geisterhand.exe herunterladen**](https://github.com/Boschkoo/geisterhand/releases/latest/download/geisterhand.exe) (70 MB, Version 0.13.5). Leg sie in einen Ordner deiner Wahl und starte sie. .NET ist mit drin, du musst nichts installieren. Die Datei ist nicht signiert, deshalb kann Windows beim ersten Start warnen.
 
 ## Was es kann
 
