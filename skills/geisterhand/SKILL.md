@@ -41,7 +41,7 @@ If no Geisterhand tools are available, say so and point to the README. Do not re
 - Classic menu bars and context menus: `menue`.
 - List entries: `druecken` with `aktion=waehlen`, then `tasten` with `taste=enter`.
 - Downloads: start them in the browser, then `downloads` until the file is complete.
-- Documents on the hidden screen: file associations do not apply there. Start the program itself, for example `schirm aktion=start pfad=notepad.exe argumente="C:\path\file.txt"`.
+- Documents on the hidden screen: file associations do not apply there. Start the program itself, for example `schirm aktion=start pfad="C:\Program Files\LibreOffice\program\soffice.exe" argumente="C:\path\file.odt"`. Microsoft Store apps, such as the Windows 11 Notepad, open on the user's desktop instead.
 - Programs running as administrator need admin mode. Only the user can switch it on, under "Rechte" in the Geisterhand window.
 - Do not play video or sound just to show something. It costs performance while the user is gaming.
 - Games and programs that only react to the real mouse cannot be operated.

@@ -128,19 +128,23 @@ namespace Geisterhand
                    ". Möglich: " + string.Join(", ", w.Params.Select(x => x.Name)) + ". Es wurde nichts ausgeführt.";
         }
 
-        const string ZielText = " Ziel: entweder nr, oder fenster + name (+ typ) – dann wird das Element selbst gesucht und bis zu 3 s darauf gewartet.";
+        const string ZielText = " Ziel: nr, oder fenster + name (+ typ); dann wird das Element gesucht und bis zu 3 s darauf gewartet.";
 
         static Param[] MitZiel(params Param[] weitere)
         {
             var l = new List<Param>
             {
-                new Param("nr", "integer", "Nummer des Elements aus lesen."),
-                new Param("fenster", "string", "Statt nr: Fenster (Handle 0x..., Programmname oder Teil des Titels) zusammen mit name."),
-                new Param("name", "string", "Statt nr: Name des Elements, wie lesen ihn zeigt (genauer Treffer wird bevorzugt)."),
-                new Param("typ", "string", "Zusatz zu name: Art des Elements, z. B. Button, Edit, MenuItem."),
-                new Param("schirm", "boolean", "true = das Ziel liegt auf dem versteckten Bildschirm (siehe Werkzeug schirm). Bei Fenstern von dort ist das meist automatisch.")
+                new Param("nr", "integer", "Nummer des Elements aus lesen. Geht vor fenster + name. Ist sie veraltet, kommt ein Fehler: dann neu lesen."),
+                new Param("fenster", "string", "Statt nr, zusammen mit name: Handle (0x...), Programmname oder Teil des Titels. Muss auf genau ein Fenster passen, sonst nennt der Fehler die Möglichkeiten."),
+                new Param("name", "string", "Statt nr, zusammen mit fenster: Name des Elements, wie lesen ihn zeigt. Groß- und Kleinschreibung egal, ein genauer Treffer geht vor. Bei mehreren gleichen wird das erste genommen, und die Antwort sagt das."),
+                new Param("typ", "string", "Zusatz zu name, wenn mehrere Elemente so heißen: Art des Elements, z. B. Button, Edit, MenuItem."),
+                new Param("schirm", "boolean", "true = das Ziel liegt auf dem versteckten Bildschirm (siehe schirm). Wird meist von selbst erkannt; nötig, wenn beim Nutzer ein Fenster gleichen Namens offen ist.")
             };
-            l.AddRange(weitere);
+            foreach (var p in weitere)      // eine eigene Beschreibung geht vor der gemeinsamen
+            {
+                int i = l.FindIndex(x => x.Name == p.Name);
+                if (i >= 0) l[i] = p; else l.Add(p);
+            }
             return l.ToArray();
         }
 
@@ -150,8 +154,13 @@ namespace Geisterhand
             {
                 Name = "fenster",
                 NurLesen = true,
-                Text = "Listet die offenen Fenster: Handle (0x...), Programm, Titel, Lage. Der erste Schritt, um ein Fenster zu finden.",
-                Params = new[] { new Param("filter", "string", "Nur Fenster, deren Titel oder Programmname diesen Text enthält.") },
+                Text = "Listet alle sichtbaren Fenster mit Titel, auf dem Bildschirm des Nutzers und auf dem versteckten Bildschirm. " +
+                       "Der erste Schritt, um ein Handle zu bekommen, und der richtige, wenn ein anderes Werkzeug ein Fenster nicht oder mehrfach findet. " +
+                       "Für den Inhalt eines Fensters lesen nehmen, zum Verändern fensteraktion, und wenn es noch aufgeht warten. " +
+                       "Antwort: je Fenster eine Zeile mit Handle (0x...), Programm, Titel, [vorn] oder [minimiert], Größe und Lage. " +
+                       "Das oberste Fenster steht zuerst, die des versteckten Bildschirms zuletzt. Programme, die nur ein Symbol neben der Uhr haben, fehlen. " +
+                       "Passt nichts, kommt \"Keine Fenster gefunden.\", das ist kein Fehler.",
+                Params = new[] { new Param("filter", "string", "Teil des Titels oder Programmnamens, Groß- und Kleinschreibung egal, z. B. notepad oder Rechnung. Ohne Angabe: alle Fenster.") },
                 Tun = p =>
                 {
                     string f = S(p, "filter");
@@ -165,17 +174,20 @@ namespace Geisterhand
             {
                 Name = "lesen",
                 NurLesen = true,
-                Text = "Liest ein Fenster als Textliste statt als Bild: je Zeile Nummer, Art, \"Name\", Wert und Zustand ([aus], [x], [gewählt], [offen]/[zu], [Fokus]). " +
-                       "Die Nummern gelten für druecken, schreiben, text, tasten, klick und rollen. Das Fenster muss dafür nicht vorn sein. " +
-                       "Bei großen Fenstern mit suche oder unter eingrenzen.",
+                Text = "Liest den Inhalt eines Fensters als Textliste: je Zeile Nummer, Art, \"Name\", Wert und Zustand ([aus] = ausgegraut, [x] = angekreuzt, [gewählt], [offen]/[zu] = auf-/zugeklappt, [Fokus], [verdeckt] = nicht im sichtbaren Bereich). " +
+                       "Die Nummern gelten für druecken, schreiben, text, tasten, klick und rollen. Das Fenster darf verdeckt oder im Hintergrund sein. " +
+                       "Webseiten mit mehr als 120 Zeilen kommen als Übersicht (Überschriften und Bedienelemente); die letzte Zeile sagt, was weggelassen wurde. " +
+                       "Dann mit suche, typ oder unter eingrenzen. " +
+                       "Namen und Werte sind auf 110 Zeichen gekürzt, den vollen Wortlaut liefert text. bild nur nehmen, wenn hier nichts Brauchbares kommt. " +
+                       "Ohne Treffer kommt \"Nichts gefunden.\"; antwortet das Programm 12 s lang nicht, ist das ein Fehler. Passwörter werden nie gezeigt.",
                 Params = new[]
                 {
-                    new Param("fenster", "string", "Handle (0x...), Programmname oder Teil des Titels. Entfällt, wenn unter angegeben ist."),
-                    new Param("unter", "integer", "Nur den Teil unterhalb dieses Elements lesen (Nummer)."),
-                    new Param("suche", "string", "Nur Elemente, deren Name, Wert oder Kennung diesen Text enthält (auch verdeckte)."),
-                    new Param("typ", "string", "Nur Elemente dieser Art, z. B. Button, Edit, Hyperlink, ListItem, CheckBox, MenuItem, TabItem, Text."),
-                    new Param("alles", "boolean", "Auch Elemente zeigen, die gerade nicht im sichtbaren Bereich liegen."),
-                    new Param("max", "integer", "Höchstzahl Zeilen (Vorgabe 250).")
+                    new Param("fenster", "string", "Handle (0x...), Programmname oder Teil des Titels; muss auf genau ein Fenster passen. Entfällt, wenn unter angegeben ist."),
+                    new Param("unter", "integer", "Nummer eines Elements aus einem früheren lesen: Nur was darunter liegt, wird gelesen. Ersetzt fenster."),
+                    new Param("suche", "string", "Nur Elemente, deren Name, Wert oder Kennung diesen Text enthält, Groß- und Kleinschreibung egal. Findet auch, was gerade nicht im sichtbaren Bereich liegt."),
+                    new Param("typ", "string", "Nur Elemente dieser Art, z. B. Button, Edit, Hyperlink, ListItem, CheckBox, MenuItem, TabItem, Text. Lässt sich mit suche verbinden."),
+                    new Param("alles", "boolean", "true = auch Elemente zeigen, die gerade nicht im sichtbaren Bereich liegen (Vorgabe false). Bei suche und typ nicht nötig."),
+                    new Param("max", "integer", "Höchstzahl Zeilen (Vorgabe 250). Mit dieser Angabe entfällt die Übersicht langer Webseiten, alles kommt der Reihe nach.")
                 },
                 Tun = p =>
                 {
@@ -188,38 +200,55 @@ namespace Geisterhand
             {
                 Name = "druecken",
                 Wirkt = true,
-                Text = "Betätigt ein Element ohne Maus: Knopf drücken, Link öffnen, Kästchen umschalten, Eintrag wählen, Menü aufklappen. Das Fenster muss nicht vorn sein." + ZielText,
-                Params = MitZiel(new Param("aktion", "string", "Optional: waehlen (nur auswählen statt öffnen), aufklappen, zuklappen.") { Werte = new[] { "waehlen", "aufklappen", "zuklappen" } }),
+                Text = "Betätigt ein Element ohne Maus: drückt einen Knopf, öffnet einen Link, schaltet ein Kästchen um, wählt einen Eintrag, klappt Menüs und Baumeinträge auf oder zu. " +
+                       "Erste Wahl für alles Anklickbare. klick nur, wenn das hier nicht wirkt oder ein Doppel- oder Rechtsklick nötig ist; menue für klassische Menüleisten; schreiben oder tasten für Text. " +
+                       "Das Fenster darf im Hintergrund sein." + ZielText +
+                       " Antwort: was getan wurde, und wenn sich sichtbar etwas geändert hat, eine Zeile \"Danach: ...\" (neues oder geschlossenes Fenster, neuer Titel). " +
+                       "Löst alles aus, was der Knopf tut, auch Senden, Kaufen oder Löschen. Fehler: " +
+                       "Element nicht gefunden (mit ähnlichen Namen), ausgegraut, oder \"Ungewiss\", wenn das Programm nicht bestätigt hat: dann nachsehen statt wiederholen.",
+                Params = MitZiel(new Param("aktion", "string", "Ohne Angabe: die übliche Wirkung des Elements. waehlen = einen Eintrag nur auswählen statt öffnen, aufklappen, zuklappen = Menü, Baumeintrag oder Klappliste.") { Werte = new[] { "waehlen", "aufklappen", "zuklappen" } }),
                 Tun = p => T(Uia.Druecken(NrPflicht(p), S(p, "aktion")))
             },
             new Werkzeug
             {
                 Name = "schreiben",
                 Wirkt = true,
-                Text = "Setzt den Text eines Eingabefelds direkt (ersetzt den bisherigen Inhalt), ohne Tastatur und ohne Fokus. Auch für das Feld \"Dateiname\" in Dateiauswahl-Fenstern. " +
-                       "Stellt auch Schieberegler und Drehfelder: dann eine Zahl als text (lesen zeigt Stand und Bereich, z. B. =50 (0 bis 100))." + ZielText,
-                Params = MitZiel(new Param("text", "string", "Der neue Inhalt.", true)),
+                Text = "Ersetzt den ganzen Inhalt eines Eingabefelds, ohne Tastatur und ohne Fokus, und liest zur Kontrolle nach. " +
+                       "Geht auch für das Feld \"Dateiname\" in Dateifenstern und stellt Schieberegler und Drehfelder (dann eine Zahl als text). tasten nehmen, um an der Schreibmarke etwas zu ergänzen, für Tasten wie Enter und für Felder, die Text nicht direkt annehmen; druecken für Kästchen und Listen. " +
+                       "Schickt ein Formular nicht ab." + ZielText +
+                       " Antwort: Feld und Zahl der Zeichen, mit \"Achtung\", wenn danach etwas anderes im Feld steht. Fehler: " +
+                       "Feld nicht gefunden, ausgegraut, Zahl außerhalb des Bereichs, oder Passwortfeld (wird immer abgelehnt).",
+                Params = MitZiel(new Param("text", "string", "Der vollständige neue Inhalt; leer = Feld leeren. Bei Reglern eine Zahl im Bereich, den lesen zeigt, z. B. 50 bei \"=20 (0 bis 100)\".", true)),
                 Tun = p => T(Uia.Schreiben(NrPflicht(p), p.ContainsKey("text") ? p["text"] : null))
             },
             new Werkzeug
             {
                 Name = "text",
                 NurLesen = true,
-                Text = "Liest den vollständigen Text eines Elements (Dokument, Textfeld, langer Absatz)." + ZielText,
-                Params = MitZiel(new Param("max", "integer", "Höchstzahl Zeichen (Vorgabe 4000).")),
+                Text = "Liefert den vollen Wortlaut eines einzelnen Elements: Dokument, Webseite, Textfeld oder langer Absatz. " +
+                       "Nehmen, wenn lesen den Text kürzt oder nur der Text ohne Nummern gebraucht wird; für den Überblick über ein Fenster und um das Element zu finden lesen nehmen. " +
+                       "Für eine ganze Webseite das Element der Art Document angeben. Verändert nichts." + ZielText +
+                       " Antwort: nur der Text, ohne Kopfzeile, abgeschnitten nach max Zeichen. " +
+                       "Ein Element ohne Textinhalt, etwa ein leeres Eingabefeld, liefert meist nur seinen Namen, ein Passwortfeld einen Hinweis. " +
+                       "Element nicht gefunden oder 6 s keine Antwort vom Programm ist ein Fehler.",
+                Params = MitZiel(new Param("max", "integer", "Höchstzahl Zeichen (Vorgabe 4000). Kommen genau so viele zurück, geht der Text wahrscheinlich weiter: dann erhöhen.")),
                 Tun = p => T(Uia.Text(NrPflicht(p), I(p, "max", 4000)))
             },
             new Werkzeug
             {
                 Name = "tasten",
                 Wirkt = true,
-                Text = "Schickt Zeichen oder einzelne Tasten als Fensternachricht an ein Element oder Fenster, ohne die echte Tastatur. " +
-                       "Ersatz für schreiben, wenn ein Feld keinen direkten Text annimmt. Auch Tastenkürzel: taste=strg+s, alt+f4, strg+umschalt+t. " +
-                       "Ziel: nr, oder fenster + name, oder nur fenster (dann geht es an das ganze Fenster).",
+                Text = "Tippt Zeichen oder drückt Tasten und Tastenkürzel per Fensternachricht, ohne die echte Tastatur. " +
+                       "Nehmen, wenn schreiben bei einem Feld nicht geht, um an der Schreibmarke etwas zu ergänzen, oder für Tasten wie Enter, Esc und Strg+S. " +
+                       "Um einen Feldinhalt zu ersetzen schreiben nehmen, für Knöpfe druecken. text und taste gehen auch zusammen: erst der Text, dann die Tasten; eins von beiden ist nötig. " +
+                       "Ziel: nr, oder fenster + name, oder nur fenster (dann dorthin, wo in diesem Fenster ein echter Tastendruck landen würde). " +
+                       "Antwort: wie viele Zeichen und Tasten geschickt wurden. Das beweist nicht, dass das Programm reagiert hat: \"Danach: ...\" beachten oder lesen. " +
+                       "Abgelehnt werden Passwortfelder und Kürzel für das Programm, in dem der Nutzer gerade arbeitet. " +
+                       "Kürzel wie alt+f4 oder strg+s können schließen oder überschreiben.",
                 Params = MitZiel(
-                    new Param("text", "string", "Zeichen, die getippt werden."),
-                    new Param("taste", "string", "Einzelne Tasten, durch Leerzeichen getrennt: enter, tab, esc, backspace, entf, pos1, ende, links, rechts, hoch, runter, bildauf, bildab, leer, f1 bis f12. " +
-                        "Tastenkürzel mit Pluszeichen: strg+a, strg+umschalt+s, alt+f4 (Zusatztasten strg, alt, umschalt; dazu eine Taste, ein Buchstabe oder eine Ziffer).")),
+                    new Param("fenster", "string", "Fenster (Handle 0x..., Programmname oder Teil des Titels). Mit name wird das Element darin gesucht, allein geht es an das Fenster selbst."),
+                    new Param("text", "string", "Zeichen, die an der Schreibmarke getippt werden. Ein Zeilenumbruch wird als Enter geschickt."),
+                    new Param("taste", "string", "Tasten, durch Leerzeichen getrennt und der Reihe nach gedrückt: enter, tab, esc, backspace, entf, pos1, ende, links, rechts, hoch, runter, bildauf, bildab, leer, f1 bis f12. Kürzel mit Pluszeichen: strg+a, strg+umschalt+s, alt+f4 (strg, alt, umschalt plus eine Taste, ein Buchstabe oder eine Ziffer). Beispiel: \"tab tab enter\".")),
                 Tun = p =>
                 {
                     int nr = Nr(p);
@@ -231,13 +260,18 @@ namespace Geisterhand
             {
                 Name = "klick",
                 Wirkt = true,
-                Text = "Klick als Fensternachricht auf ein Element oder einen Punkt im Fenster, ohne den Mauszeiger zu bewegen. Nur nötig, wenn druecken nicht greift. Spiele reagieren darauf nicht. " +
-                       "Ziel: nr, oder fenster + name, oder fenster + x + y.",
+                Text = "Klickt per Fensternachricht auf ein Element oder einen Punkt im Fenster; der Mauszeiger bewegt sich nicht. " +
+                       "Nur nehmen, wenn druecken nicht wirkt, für Doppel- und Rechtsklick oder für einen Punkt aus einem bild. " +
+                       "Ein so geöffnetes Aufklappmenü geht mit menue weiter. Ziel: nr oder fenster + name (Mitte des Elements), oder fenster + x + y. " +
+                       "Antwort: welcher Fensterteil und Punkt getroffen wurde, nicht ob das Programm reagiert hat: \"Danach: ...\" beachten oder lesen. " +
+                       "Spiele und Programme, die nur auf die echte Maus hören, reagieren nicht. Löst wie ein echter Klick alles aus, auch Senden oder Löschen. " +
+                       "Hat das Element keine sichtbare Fläche, kommt ein Fehler: dann erst rollen.",
                 Params = MitZiel(
-                    new Param("x", "integer", "Punkt in Fensterpunkten ab linker oberer Fensterecke (wie im Bild von bild)."),
-                    new Param("y", "integer", "Punkt in Fensterpunkten ab linker oberer Fensterecke."),
-                    new Param("doppelt", "boolean", "Doppelklick."),
-                    new Param("rechts", "boolean", "Rechte Maustaste.")),
+                    new Param("fenster", "string", "Fenster (Handle 0x..., Programmname oder Teil des Titels), zusammen mit name oder mit x und y."),
+                    new Param("x", "integer", "Abstand vom linken Fensterrand in Fensterpunkten, immer zusammen mit y. Punkte aus einem verkleinerten bild erst durch den dort genannten Faktor teilen, bei einem Ausschnitt dessen Anfang dazurechnen."),
+                    new Param("y", "integer", "Abstand vom oberen Fensterrand in Fensterpunkten, immer zusammen mit x."),
+                    new Param("doppelt", "boolean", "true = Doppelklick (Vorgabe false)."),
+                    new Param("rechts", "boolean", "true = rechte Maustaste, öffnet meist ein Aufklappmenü (Vorgabe false).")),
                 Tun = p =>
                 {
                     int nr = Nr(p);
@@ -250,20 +284,27 @@ namespace Geisterhand
                 Name = "rollen",
                 Harmlos = true,
                 Wirkt = true,
-                Text = "Rollt ein Element ins Bild (ohne richtung) oder rollt die Liste/Seite, in der es liegt (richtung runter oder hoch)." + ZielText,
-                Params = MitZiel(new Param("richtung", "string", "runter oder hoch. Ohne Angabe: Element ins Bild rollen.") { Werte = new[] { "runter", "hoch" } }),
+                Text = "Rollt ein Element ins Bild, oder rollt mit richtung die Liste oder Seite, in der es liegt, um etwa eine Seite weiter. " +
+                       "Nehmen vor klick oder bild, wenn das Ziel nicht sichtbar ist, oder damit eine Liste weitere Einträge nachlädt. " +
+                       "Für lesen (mit suche oder alles) und druecken ist es meist nicht nötig. Ändert nur die Ansicht, nie den Inhalt." + ZielText +
+                       " Antwort: \"Ins Bild gerollt.\" oder der neue Stand, z. B. \"Gerollt (runter), Stand 40 %.\"; danach neu lesen. " +
+                       "Lässt sich hier nichts rollen, kommt ein Fehler: dann ein anderes Element der Liste oder Seite nehmen.",
+                Params = MitZiel(new Param("richtung", "string", "runter oder hoch, je Aufruf etwa eine Seite. Ohne Angabe: genau dieses Element ins Bild rollen.") { Werte = new[] { "runter", "hoch" } }),
                 Tun = p => T(Uia.Rollen(NrPflicht(p), S(p, "richtung")))
             },
             new Werkzeug
             {
                 Name = "bild",
                 NurLesen = true,
-                Text = "Bild eines Fensters, auch wenn es verdeckt ist. Nur als Ersatz, wenn lesen nichts Brauchbares liefert (Spiele, Zeichenflächen, Videos).",
+                Text = "Fotografiert ein einzelnes Fenster, auch wenn es verdeckt ist, und liefert ein JPEG und eine Zeile mit Größe, Verkleinerung und Lage des Ausschnitts. " +
+                       "Nur nehmen, wenn lesen nichts Brauchbares liefert (Spiele, Zeichenflächen, Videos) oder es auf das Aussehen ankommt; lesen ist schneller und gibt Nummern zum Bedienen. " +
+                       "Den ganzen versteckten Bildschirm zeigt schirm aktion=bild. Verändert nichts. Ein minimiertes Fenster ist ein Fehler: erst fensteraktion aktion=zeigen. " +
+                       "Punkte aus dem Bild lassen sich mit klick (x, y) anklicken.",
                 Params = new[]
                 {
-                    new Param("fenster", "string", "Handle (0x...), Programmname oder Teil des Titels.", true),
-                    new Param("bereich", "string", "Ausschnitt in Fensterpunkten: x,y,breite,höhe."),
-                    new Param("breite", "integer", "Größte Bildbreite, darüber wird verkleinert (Vorgabe 1400).")
+                    new Param("fenster", "string", "Handle (0x...), Programmname oder Teil des Titels; muss auf genau ein Fenster passen.", true),
+                    new Param("bereich", "string", "Ausschnitt in Fensterpunkten ab der linken oberen Fensterecke als x,y,breite,höhe, z. B. 0,0,800,600. Was übersteht, wird abgeschnitten. Ohne Angabe: das ganze Fenster."),
+                    new Param("breite", "integer", "Größte Bildbreite in Bildpunkten (Vorgabe 1400). Breitere Bilder werden verkleinert, kleinere nie vergrößert. Für kleine Schrift erhöhen oder bereich nehmen.")
                 },
                 Tun = p =>
                 {
@@ -275,13 +316,19 @@ namespace Geisterhand
             new Werkzeug
             {
                 Name = "starten",
-                Text = "Startet ein Programm oder öffnet eine Datei/einen Ordner/eine Adresse, ohne das neue Fenster nach vorn zu holen. Danach mit warten auf das Fenster warten.",
+                Text = "Startet ein Programm oder öffnet eine Datei, einen Ordner oder eine Webadresse beim Nutzer, ohne das neue Fenster nach vorn zu holen. " +
+                       "Nehmen, wenn der Nutzer das Ergebnis sehen soll. " +
+                       "Für Arbeit im Hintergrund schirm aktion=start oder aktion=edge, für ein schon offenes Fenster fensteraktion. " +
+                       "Vorher mit fenster nachsehen, ob das Programm schon läuft: Jeder Aufruf startet neu. Antwort: " +
+                       "\"Gestartet\", meist mit Prozessnummer und oft bevor das Fenster fertig ist: mit warten titel=... darauf warten. " +
+                       "Programme für die Befehlszeile öffnen sich minimiert. " +
+                       "Gibt es das Ziel nicht oder steht es auf der Sperrliste des Nutzers, kommt ein Fehler und nichts startet.",
                 Params = new[]
                 {
-                    new Param("pfad", "string", "Programm, Datei, Ordner oder Adresse.", true),
-                    new Param("argumente", "string", "Zusätze für das Programm."),
-                    new Param("ordner", "string", "Arbeitsordner."),
-                    new Param("vorn", "boolean", "Das neue Fenster darf nach vorn kommen (sonst bekommt der Nutzer den Fokus sofort zurück).")
+                    new Param("pfad", "string", "Programm (Name wie notepad oder voller Pfad), Datei, Ordner oder Adresse mit https://.", true),
+                    new Param("argumente", "string", "Zusätze für die Befehlszeile des Programms, z. B. ein Dateipfad in Anführungszeichen. Nur bei Programmen."),
+                    new Param("ordner", "string", "Arbeitsordner des Programms als voller Pfad. Selten nötig."),
+                    new Param("vorn", "boolean", "true = das neue Fenster darf nach vorn kommen und den Fokus nehmen; nur wenn der Nutzer es sehen will. Vorgabe false: Er bekommt den Fokus sofort zurück.")
                 },
                 Tun = p => T(Win.Starten(S(p, "pfad"), S(p, "argumente"), S(p, "ordner"), B(p, "vorn")))
             },
@@ -289,17 +336,18 @@ namespace Geisterhand
             {
                 Name = "schirm",
                 Wirkt = true,
-                Text = "Der versteckte Bildschirm: ein eigener, für den Nutzer unsichtbarer Windows-Desktop, auf dem Edge und die Aufgaben laufen. " +
-                       "Was dort liegt, kann dem Nutzer nie nach vorn springen – deshalb stört Arbeit dort ihn nie, egal was er gerade tut. " +
-                       "Die Fenster des versteckten Bildschirms erscheinen ganz normal in fenster und lassen sich wie gewohnt mit lesen, druecken, schreiben bedienen.",
+                Text = "Öffnet und verwaltet den versteckten Bildschirm: einen eigenen Windows-Desktop mit eigenem Edge, den der Nutzer nicht sieht. " +
+                       "Dort kann ihm nichts nach vorn springen, deshalb ist er der übliche Ort für Arbeit im Hintergrund; soll der Nutzer das Fenster sehen, starten nehmen. " +
+                       "Aktionen: edge öffnet eine Webseite und antwortet, sobald das Fenster da ist; start startet ein Programm und liefert die Prozessnummer; fenster listet, was dort liegt; bild liefert ein JPEG des ganzen Bildschirms; anmelden zeigt dessen Edge einmal beim Nutzer, damit er sich selbst anmeldet; aufraeumen schließt dort alles. " +
+                       "Bedient werden die Fenster wie gewohnt mit lesen, druecken und schreiben. aufraeumen beendet auch Programme, die sich nicht von selbst schließen, Ungespeichertes ist dann weg: erst aufrufen, wenn die Arbeit dort fertig ist.",
                 Params = new[]
                 {
-                    new Param("aktion", "string", "edge (eine Seite auf dem versteckten Bildschirm in Edge öffnen), start (ein beliebiges Programm dort starten), fenster (zeigen, was dort liegt), bild (Gesamtbild des versteckten Bildschirms), anmelden (dessen Edge einmal sichtbar beim Nutzer öffnen, damit er sich selbst anmeldet), aufraeumen (alles dort schließen).", true) { Werte = new[] { "edge", "start", "fenster", "bild", "anmelden", "aufraeumen" } },
-                    new Param("breite", "integer", "Für aktion=bild: größte Bildbreite in Bildpunkten (Standard 1400)."),
-                    new Param("url", "string", "Für aktion=edge und aktion=anmelden: die Adresse. anmelden öffnet den Edge des versteckten Bildschirms einmal sichtbar beim Nutzer, damit er sich dort selbst anmeldet (nie selbst anmelden); im Vollbild geht er minimiert und ohne Fokus auf."),
-                    new Param("pfad", "string", "Für aktion=start: das Programm."),
-                    new Param("argumente", "string", "Für aktion=start: Zusätze für das Programm."),
-                    new Param("ordner", "string", "Für aktion=start: Arbeitsordner.")
+                    new Param("aktion", "string", "edge (mit url), start (mit pfad), fenster, bild, anmelden (mit url), aufraeumen (schließt alle Fenster dort, auch die anderer Aufgaben).", true) { Werte = new[] { "edge", "start", "fenster", "bild", "anmelden", "aufraeumen" } },
+                    new Param("breite", "integer", "Für aktion=bild: größte Bildbreite in Bildpunkten (Vorgabe 1400), breitere Bilder werden verkleinert."),
+                    new Param("url", "string", "Für aktion=edge und aktion=anmelden: die Webadresse, z. B. https://example.com. Bei anmelden weitermachen, wenn der Nutzer das Fenster geschlossen hat, und sich nie selbst anmelden."),
+                    new Param("pfad", "string", "Für aktion=start: das Programm, am besten als voller Pfad zur exe. Für ein Dokument das Programm angeben und die Datei in argumente. Apps aus dem Microsoft Store, etwa der Editor von Windows 11, gehen stattdessen beim Nutzer auf."),
+                    new Param("argumente", "string", "Für aktion=start: Zusätze für die Befehlszeile, z. B. ein Dateipfad in Anführungszeichen."),
+                    new Param("ordner", "string", "Für aktion=start: Arbeitsordner als voller Pfad. Selten nötig.")
                 },
                 Tun = p =>
                 {
@@ -336,15 +384,19 @@ namespace Geisterhand
             {
                 Name = "warten",
                 NurLesen = true,
-                Text = "Wartet, bis ein Fenster (titel) oder ein Element in einem Fenster (fenster + suche) erscheint – oder mit weg=true, bis es verschwunden ist. Spart wiederholtes Nachsehen.",
+                Text = "Wartet, bis ein Fenster erscheint (titel) oder in einem Fenster ein Element (fenster + suche, typ oder beides); mit weg=true, bis es verschwunden ist. " +
+                       "Blockiert so lange und sieht etwa dreimal je Sekunde nach. Nehmen nach starten, schirm oder einem Schritt, der etwas lädt, statt immer wieder zu lesen. " +
+                       "Nicht nötig vor druecken, schreiben und ähnlichen, die selbst bis zu 3 s auf ihr Element warten; für Downloads gibt es downloads. Verändert nichts. " +
+                       "Antwort: die gewartete Zeit und die Zeile des Fensters oder bis zu 8 passende Elemente mit Nummern. " +
+                       "Läuft die Zeit ab, kommt der Fehler \"Zeit abgelaufen\"; fehlte das Fenster, stehen die offenen Fenster dabei.",
                 Params = new[]
                 {
-                    new Param("titel", "string", "Auf ein Fenster warten, dessen Titel oder Programmname diesen Text enthält."),
-                    new Param("fenster", "string", "Fenster, in dem ein Element erwartet wird."),
-                    new Param("suche", "string", "Text im Namen/Wert des erwarteten Elements."),
-                    new Param("typ", "string", "Art des erwarteten Elements, z. B. Button."),
-                    new Param("weg", "boolean", "Umgekehrt: warten, bis es verschwunden ist."),
-                    new Param("sekunden", "integer", "Höchste Wartezeit (Vorgabe 20, höchstens 120).")
+                    new Param("titel", "string", "Auf ein Fenster warten, dessen Titel oder Programmname diesen Text enthält, Groß- und Kleinschreibung egal. Entweder titel oder fenster angeben."),
+                    new Param("fenster", "string", "Fenster, in dem das Element erwartet wird (Handle 0x..., Programmname oder Teil des Titels), zusammen mit suche oder typ. Es darf noch fehlen."),
+                    new Param("suche", "string", "Text im Namen, Wert oder in der Kennung des erwarteten Elements, Groß- und Kleinschreibung egal."),
+                    new Param("typ", "string", "Art des erwarteten Elements, z. B. Button, Edit oder Text. Allein oder zusätzlich zu suche."),
+                    new Param("weg", "boolean", "true = umgekehrt warten, bis Fenster oder Element verschwunden ist, z. B. eine Ladeanzeige (Vorgabe false)."),
+                    new Param("sekunden", "integer", "Höchste Wartezeit in Sekunden (Vorgabe 20, 1 bis 120).")
                 },
                 Tun = Warten
             },
@@ -352,14 +404,17 @@ namespace Geisterhand
             {
                 Name = "downloads",
                 NurLesen = true,
-                Text = "Sieht nach, ob ein Download fertig ist und wo die Datei liegt. Erst im Browser den Download auslösen, dann aktion=warten. Lädt selbst nichts herunter.",
+                Text = "Wartet, bis ein Download des Browsers fertig ist, und liefert Pfad, Größe und Zeit der Datei. " +
+                       "Löst selbst keinen Download aus: erst im Browser druecken, dann dieses Werkzeug aufrufen. Für Fenster und Elemente warten nehmen. " +
+                       "Mit aktion=liste kommen sofort die 10 neuesten Dateien des Ordners, [fertig] oder [läuft]. Liest nur den Ordner, verändert nichts. " +
+                       "Läuft die Zeit ab, kommt ein Fehler, der sagt, ob ein Download noch läuft (noch einmal warten) oder keine neue Datei ankam (dann im Browser nachsehen, etwa nach einer Frage zum Speicherort).",
                 Params = new[]
                 {
-                    new Param("aktion", "string", "warten (bis eine neue Datei fertig geladen ist; Vorgabe) oder liste (die neuesten Dateien zeigen).") { Werte = new[] { "warten", "liste" } },
-                    new Param("name", "string", "Für warten: nur Dateien, deren Name diesen Text enthält."),
-                    new Param("sekunden", "integer", "Für warten: höchste Wartezeit (Vorgabe 60, höchstens 300)."),
-                    new Param("seit", "integer", "Für warten: auch Dateien, die in den letzten so vielen Sekunden schon ankamen (Vorgabe 30)."),
-                    new Param("ordner", "string", "Anderer Ordner als der Download-Ordner des Nutzers.")
+                    new Param("aktion", "string", "warten = bis eine neue Datei fertig geladen ist (Vorgabe), liste = sofort die neuesten Dateien zeigen.") { Werte = new[] { "warten", "liste" } },
+                    new Param("name", "string", "Für warten: nur Dateien, deren Name diesen Text enthält, z. B. .pdf oder Rechnung; Groß- und Kleinschreibung egal. Ohne Angabe: jede neue Datei."),
+                    new Param("sekunden", "integer", "Für warten: höchste Wartezeit in Sekunden (Vorgabe 60, 1 bis 300)."),
+                    new Param("seit", "integer", "Für warten: auch Dateien annehmen, die bis zu so viele Sekunden vor dem Aufruf ankamen (Vorgabe 30). Erhöhen, wenn der Download schon länger her ist."),
+                    new Param("ordner", "string", "Voller Pfad eines anderen Ordners. Ohne Angabe: der Download-Ordner des Nutzers.")
                 },
                 Tun = p =>
                 {
@@ -376,30 +431,35 @@ namespace Geisterhand
             {
                 Name = "menue",
                 Wirkt = true,
-                Text = "Klassische Menüleisten (Datei, Bearbeiten …) und offene Aufklappmenüs (etwa nach klick mit rechts=true) bedienen, ohne sie mit der Maus aufzuklappen. " +
-                       "Ohne waehlen: zeigt alle Menüpunkte als Text, auch die der Untermenüs. Mit waehlen: löst den Menüpunkt aus, als hätte ihn jemand angeklickt. " +
-                       "Menüs moderner Programme und Webseiten stehen stattdessen in lesen und gehen mit druecken.",
+                Text = "Liest oder bedient klassische Menüleisten (Datei, Bearbeiten ...) und offene Aufklappmenüs (etwa nach klick mit rechts=true), ohne sie mit der Maus aufzuklappen. " +
+                       "Menüs moderner Programme und Webseiten stehen stattdessen in lesen und gehen mit druecken; hat das Fenster kein klassisches Menü, sagt das ein Fehler. " +
+                       "Ohne waehlen: verändert nichts und zeigt alle Menüpunkte eingerückt, je Zeile einen, mit Tastenkürzel, [x] = angehakt, [aus] = ausgegraut und > = Untermenü. " +
+                       "Mit waehlen: löst den Menüpunkt sofort aus, als hätte ihn jemand angeklickt, auch Speichern, Löschen oder Beenden. " +
+                       "Gibt es den Namen nicht oder mehrfach, kommt ein Fehler mit den Möglichkeiten und nichts passiert.",
                 Params = new[]
                 {
-                    new Param("fenster", "string", "Handle (0x...), Programmname oder Teil des Titels.", true),
-                    new Param("waehlen", "string", "Weg zum Menüpunkt, z. B. \"Datei > Speichern unter\". In einem offenen Aufklappmenü nur der Name des Eintrags."),
-                    new Param("schirm", "boolean", "true = das Fenster liegt auf dem versteckten Bildschirm. Bei Fenstern von dort ist das meist automatisch.")
+                    new Param("fenster", "string", "Handle (0x...), Programmname oder Teil des Titels; muss auf genau ein Fenster passen.", true),
+                    new Param("waehlen", "string", "Weg zum Menüpunkt, z. B. \"Datei > Speichern unter\", Groß- und Kleinschreibung egal. In einem offenen Aufklappmenü nur der Name des Eintrags. Ohne Angabe wird nur gelesen."),
+                    new Param("schirm", "boolean", "true = das Fenster liegt auf dem versteckten Bildschirm. Wird meist von selbst erkannt.")
                 },
                 Tun = p => T(Win.Menue(Win.Finde(S(p, "fenster")), S(p, "waehlen")))
             },
             new Werkzeug
             {
                 Name = "fensteraktion",
-                Text = "Fenster zeigen (ohne es nach vorn zu holen), minimieren, schliessen, nach hinten legen, verschieben oder in der Größe ändern. " +
-                       "Mit vorn bewusst in den Vordergrund holen (nimmt dem Nutzer den Fokus, nur wenn er etwas sehen soll).",
+                Text = "Verändert ein Fenster selbst, nicht seinen Inhalt: zeigen (ohne es nach vorn zu holen), minimieren, schließen, nach hinten legen, verschieben, Größe ändern oder nach vorn holen. vorn nur nehmen, wenn der Nutzer etwas sehen soll, denn es nimmt ihm den Fokus; lesen und druecken brauchen es nicht. " +
+                       "Für Knöpfe im Fenster druecken nehmen, um den versteckten Bildschirm ganz zu leeren schirm aktion=aufraeumen. " +
+                       "Antwort: eine Zeile, was veranlasst wurde. schliessen wirkt wie das X: " +
+                       "Das Programm kann nach dem Speichern fragen und offen bleiben, deshalb mit fenster nachsehen. " +
+                       "Passt kein Fenster oder mehr als eins, kommt ein Fehler mit den Fenstern zur Auswahl und nichts ändert sich.",
                 Params = new[]
                 {
-                    new Param("fenster", "string", "Handle (0x...), Programmname oder Teil des Titels.", true),
-                    new Param("aktion", "string", "zeigen, minimieren, schliessen, vorn, hinten, verschieben, groesse.", true) { Werte = new[] { "zeigen", "minimieren", "schliessen", "vorn", "hinten", "verschieben", "groesse" } },
-                    new Param("x", "integer", "Für verschieben."),
-                    new Param("y", "integer", "Für verschieben."),
-                    new Param("b", "integer", "Breite für groesse."),
-                    new Param("h", "integer", "Höhe für groesse.")
+                    new Param("fenster", "string", "Handle (0x...), Programmname oder Teil des Titels; muss auf genau ein Fenster passen.", true),
+                    new Param("aktion", "string", "zeigen (auch aus dem Minimierten zurückholen), minimieren, schliessen, vorn, hinten, verschieben (mit x und y), groesse (mit b und h).", true) { Werte = new[] { "zeigen", "minimieren", "schliessen", "vorn", "hinten", "verschieben", "groesse" } },
+                    new Param("x", "integer", "Für verschieben: neue linke Kante in Bildschirmpunkten, auf Monitoren links vom Hauptbildschirm negativ. Immer x und y angeben, sonst zählt 0."),
+                    new Param("y", "integer", "Für verschieben: neue obere Kante in Bildschirmpunkten. Immer x und y angeben, sonst zählt 0."),
+                    new Param("b", "integer", "Für groesse: neue Breite in Bildschirmpunkten (Vorgabe 800)."),
+                    new Param("h", "integer", "Für groesse: neue Höhe in Bildschirmpunkten (Vorgabe 600).")
                 },
                 Tun = p => T(Win.Aktion(Win.Finde(S(p, "fenster")), S(p, "aktion"), I(p, "x", 0), I(p, "y", 0), I(p, "b", 800), I(p, "h", 600)))
             },
@@ -407,11 +467,13 @@ namespace Geisterhand
             {
                 Name = "folge",
                 Wirkt = true,
-                Text = "Führt mehrere Schritte in einem Zug aus und spart so Rückfragen – nötig, wenn ein Zwischenzustand flüchtig ist (aufgeklapptes Menü) " +
-                       "oder das Zielfenster dabei kurz nach vorn kommt: der Fokus geht erst am Ende zurück an den Nutzer. " +
-                       "Jeder Schritt ist ein Objekt mit \"werkzeug\" und dessen Angaben; Ziele am besten über fenster + name. Bricht beim ersten Fehler ab. " +
-                       "Schritte auf dem versteckten Bildschirm gehen auch. Beispiel: [{\"werkzeug\":\"druecken\",\"fenster\":\"Editor\",\"name\":\"Datei\",\"typ\":\"MenuItem\"},{\"werkzeug\":\"druecken\",\"fenster\":\"Editor\",\"name\":\"Speichern\",\"typ\":\"MenuItem\"}]",
-                Params = new[] { new Param("schritte", "array", "Liste der Schritte. Sonderschritt: {\"werkzeug\":\"pause\",\"ms\":300}.", true) },
+                Text = "Führt mehrere Schritte der Reihe nach in einem Aufruf aus. " +
+                       "Nehmen für Schritte, die zusammengehören, und wenn ein Zwischenzustand flüchtig ist (aufgeklapptes Menü) oder das Zielfenster kurz nach vorn kommt: " +
+                       "Der Fokus geht erst am Ende zurück an den Nutzer. " +
+                       "Einen einzelnen Schritt direkt aufrufen, und nichts verketten, wenn erst das Ergebnis eines Schritts zeigt, wie es weitergeht. " +
+                       "Antwort: je Schritt eine nummerierte Zeile mit der Antwort des Werkzeugs, dazu höchstens das letzte Bild. " +
+                       "Bricht beim ersten Fehler ab und nennt die schon ausgeführten Schritte. Sie werden nicht zurückgenommen, also nicht noch einmal schicken.",
+                Params = new[] { new Param("schritte", "array", "Liste der Schritte. Jeder ist ein Objekt mit \"werkzeug\" (jedes Werkzeug außer folge) und dessen Angaben, Ziele am besten als fenster + name. Dazu die Pause {\"werkzeug\":\"pause\",\"ms\":300} (höchstens 10000 ms). Beispiel: [{\"werkzeug\":\"druecken\",\"fenster\":\"Editor\",\"name\":\"Datei\",\"typ\":\"MenuItem\"},{\"werkzeug\":\"druecken\",\"fenster\":\"Editor\",\"name\":\"Speichern\",\"typ\":\"MenuItem\"}]", true) },
                 Tun = Folge
             }
         };
