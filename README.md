@@ -2,6 +2,9 @@
 
 # Geisterhand
 
+> [!IMPORTANT]
+> **Geisterhand has moved on.** The current version is **[Geisterhand Ultra](https://github.com/Boschkoo/geisterhand-ultra)** (from 0.14.0): faster, it tells the AI after every step what changed, and it protects passwords and access keys from the start. Download it there or at [geisterhand.tech](https://geisterhand.tech/). To update, put the new `geisterhand.exe` where the old one was; the connection to your AI stays as it is. This repository holds the first Geisterhand up to 0.13.6 and is no longer developed.
+
 **Give your AI assistant its own hidden Windows screen, and keep your mouse, keyboard and game to yourself.**
 
 [Deutsche Fassung](README.de.md) · [geisterhand.tech](https://geisterhand.tech/)

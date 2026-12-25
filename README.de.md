@@ -2,6 +2,9 @@
 
 # Geisterhand
 
+> [!IMPORTANT]
+> **Geisterhand geht woanders weiter.** Die aktuelle Fassung ist **[Geisterhand Ultra](https://github.com/Boschkoo/geisterhand-ultra)** (ab 0.14.0): schneller, sie sagt der KI nach jedem Schritt, was sich geändert hat, und schützt Passwörter und Zugangsschlüssel von vornherein. Herunterladen kannst du sie dort oder auf [geisterhand.tech](https://geisterhand.tech/). Zum Umsteigen legst du die neue `geisterhand.exe` an die Stelle der alten; die Verbindung zu deiner KI bleibt. Dieses Repository enthält das erste Geisterhand bis 0.13.6 und wird nicht weiterentwickelt.
+
 **Gib deinem KI-Assistenten einen eigenen, versteckten Windows-Bildschirm. Maus, Tastatur und Spiel bleiben bei dir.**
 
 [English version](README.md) · [geisterhand.tech](https://geisterhand.tech/)
